@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stunning Modern Website</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background: #e0e0e0;
+            overflow-x: hidden;
+        }
+        header {
+            position: fixed;
+            width: 100%;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+            color: #333;
+        }
+        section {
+            margin-top: 80px;
+            padding: 20px;
+            text-align: center;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s;
+        }
+        .glass:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Welcome to Our Stunning Website</h1>
+    </header>
+    <section>
+        <div class="glass">
+            <h2>Explore Our Interactive Elements!</h2>
+            <p>Scroll down to see the smooth scrolling effect and interactive animations!</p>
+        </div>
+    </section>
+    <script>
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    section.style.opacity = 1;
+                    section.style.transform = 'translateY(0)';
+                } else {
+                    section.style.opacity = 0;
+                    section.style.transform = 'translateY(50px)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
